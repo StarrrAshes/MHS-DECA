@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Chapter — Mepham High School DECA</title>
+  <meta name="description" content="The Mepham High School DECA chapter — officer team, meeting schedule, competition results, and how to join." />
+  <meta property="og:title" content="Our Chapter — Mepham High School DECA" />
+  <meta property="og:description" content="Join Mepham DECA. Meeting info, officer team, chapter results, and member resources." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"index.html"},{"@type":"ListItem","position":2,"name":"Our Chapter"}]}</script>
+  <style>
+    /* ===== Chapter-page scoped components ===== */
+    .ch-section { padding: 80px 0; }
+    .ch-section.alt { background: var(--off-white); }
+
+    /* meeting / quick-facts strip */
+    .ch-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 20px; margin-top: 36px; }
+    .ch-fact { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
+      padding: 28px 24px; box-shadow: var(--shadow-sm); transition: transform var(--transition), box-shadow var(--transition); }
+    .ch-fact:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .ch-fact .ch-fact-icon { font-size: 1.7rem; margin-bottom: 10px; }
+    .ch-fact h4 { font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--deca-gold); margin-bottom: 6px; }
+    .ch-fact p { font-size: 1.05rem; color: var(--gray-900); font-weight: 500; margin: 0; }
+    .ch-fact p.sub { font-size: 0.88rem; color: var(--gray-600); font-weight: 400; margin-top: 4px; }
+
+    /* member roster */
+    .ch-roster-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin-top: 14px; }
+    .ch-roster-count { font-family: var(--font-heading); font-size: 2.6rem; color: var(--deca-blue-dark); line-height: 1; }
+    .ch-roster-count-label { font-size: 0.95rem; color: var(--gray-600); }
+    .ch-roster { display: grid; grid-template-columns: repeat(auto-fill,minmax(160px,1fr));
+      gap: 12px; margin-top: 32px; }
+    .ch-member { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-md);
+      padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+      transition: transform var(--transition), box-shadow var(--transition); }
+    .ch-member:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .ch-member .ch-initial { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+      background: var(--deca-blue); color: var(--white); display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading); font-size: 1rem; }
+    .ch-member span.ch-name { font-size: 0.92rem; font-weight: 500; color: var(--gray-900); }
+    .ch-roster-note { margin-top: 26px; font-size: 0.9rem; color: var(--gray-600);
+      background: var(--white); border-left: 3px solid var(--deca-gold);
+      padding: 14px 18px; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+    /* results timeline */
+    .ch-results { margin-top: 38px; border-left: 3px solid var(--deca-gold); padding-left: 0; }
+    .ch-result { position: relative; padding: 0 0 30px 34px; }
+    .ch-result:last-child { padding-bottom: 0; }
+    .ch-result::before { content: ""; position: absolute; left: -10px; top: 4px; width: 16px; height: 16px;
+      background: var(--deca-gold); border: 3px solid var(--white); border-radius: 50%; box-shadow: 0 0 0 1px var(--deca-gold); }
+    .ch-result .ch-result-year { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; color: var(--deca-blue-light); }
+    .ch-result h4 { font-size: 1.18rem; margin: 4px 0 6px; }
+    .ch-result p { font-size: 0.94rem; color: var(--gray-600); margin: 0; }
+
+    /* join steps */
+    .ch-steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 24px; margin-top: 38px; }
+    .ch-step { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
+      padding: 30px 26px; box-shadow: var(--shadow-sm); }
+    .ch-step .ch-step-num { width: 40px; height: 40px; background: var(--deca-blue); color: var(--white);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 14px; }
+    .ch-step h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .ch-step p { font-size: 0.93rem; color: var(--gray-600); margin: 0; }
+
+    /* tool callout (Event Picker) */
+    .ch-tool { background: var(--deca-blue-dark); color: var(--white); border-radius: var(--radius-lg);
+      padding: 48px 40px; margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center;
+      gap: 28px; justify-content: space-between; }
+    .ch-tool .ch-tool-text { max-width: 560px; }
+    .ch-tool h3 { color: var(--white); font-size: 1.6rem; margin-bottom: 10px; }
+    .ch-tool p { color: rgba(255,255,255,0.82); font-size: 0.98rem; margin: 0; }
+
+    /* placeholder highlight so editing is obvious */
+    .ph { background: rgba(240,165,0,0.18); border-bottom: 1px dashed var(--deca-gold); padding: 0 3px; border-radius: 3px; }
+
+    @media (max-width: 600px) {
+      .ch-tool { padding: 34px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="page-loader" aria-hidden="true"><div class="loader-diamond"></div></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ======== NAVIGATION ======== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo" aria-label="DECA Home">
+        <div class="diamond"><span>D</span></div>
+        DECA
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="chapter.html" class="active">Our Chapter</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="theme-picker">
+        <button class="theme-picker-toggle" aria-label="Change accent color">🎨</button>
+        <div class="theme-picker-menu">
+          <button class="theme-swatch active" data-color="blue" style="background:#003B7B;" aria-label="Blue theme"></button>
+          <button class="theme-swatch" data-color="teal" style="background:#0D6D6E;" aria-label="Teal theme"></button>
+          <button class="theme-swatch" data-color="purple" style="background:#5B21B6;" aria-label="Purple theme"></button>
+          <button class="theme-swatch" data-color="red" style="background:#991B1B;" aria-label="Red theme"></button>
+          <button class="theme-swatch" data-color="green" style="background:#166534;" aria-label="Green theme"></button>
+        </div>
+      </div>
+      <button class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======== PAGE HEADER ======== -->
+  <header class="page-header page-transition" id="main-content">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span style="color: rgba(255,255,255,0.9);">Our Chapter</span>
+      </div>
+      <h1>Mepham DECA</h1>
+      <p>The Wellington C. Mepham High School DECA chapter — where students in North Bellmore become competitors, leaders, and entrepreneurs.</p>
+    </div>
+  </header>
+
+  <!-- ======== WELCOME + QUICK FACTS ======== -->
+  <section class="ch-section">
+    <div class="container">
+      <span class="section-label">Welcome</span>
+      <h2>This Is Your Chapter</h2>
+      <p class="section-subtitle">Mepham DECA is a student-run chapter competing in marketing, finance, hospitality, and management. Whether you want a trophy, a résumé builder, or just a place to grow, there is a spot for you here.</p>
+
+      <div class="ch-facts">
+        <div class="ch-fact">
+          <div class="ch-fact-icon">📅</div>
+          <h4>Meetings</h4>
+          <p><span class="ph">[Day &amp; time — e.g. Tuesdays, 2:45 PM]</span></p>
+          <p class="sub"><span class="ph">[Room — e.g. Room 214]</span></p>
+        </div>
+        <div class="ch-fact">
+          <div class="ch-fact-icon">🏫</div>
+          <h4>Where</h4>
+          <p>Wellington C. Mepham High School</p>
+          <p class="sub">North Bellmore, New York</p>
+        </div>
+        <div class="ch-fact">
+          <div class="ch-fact-icon">👥</div>
+          <h4>Members</h4>
+          <p><span class="ph">[# of members]</span></p>
+          <p class="sub">Open to grades 9–12</p>
+        </div>
+        <div class="ch-fact">
+          <div class="ch-fact-icon">🧑‍🏫</div>
+          <h4>Advisor</h4>
+          <p>Mrs. Friend</p>
+          <p class="sub"><span class="ph">[Advisor email]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== MEMBER ROSTER ======== -->
+  <section class="ch-section alt">
+    <div class="container">
+      <span class="section-label">The Chapter</span>
+      <h2>Our Members</h2>
+      <p class="section-subtitle">Mepham DECA has no officer hierarchy right now — every student here is a member, equal footing, all in. This is the chapter.</p>
+
+      <div class="ch-roster-head">
+        <span class="ch-roster-count"><span class="ph">[#]</span></span>
+        <span class="ch-roster-count-label">members and counting</span>
+      </div>
+
+      <div class="ch-roster">
+        <div class="ch-member"><div class="ch-initial">A</div><span class="ch-name"><span class="ph">[Member name]</span></span></div>
+        <div class="ch-member"><div class="ch-initial">B</div><span class="ch-name"><span class="ph">[Member name]</span></span></div>
+        <div class="ch-member"><div class="ch-initial">C</div><span class="ch-name"><span class="ph">[Member name]</span></span></div>
+        <div class="ch-member"><div class="ch-initial">D</div><span class="ch-name"><span class="ph">[Member name]</span></span></div>
+        <div class="ch-member"><div class="ch-initial">E</div><span class="ch-name"><span class="ph">[Member name]</span></span></div>
+        <div class="ch-member"><div class="ch-initial">F</div><span class="ch-name"><span class="ph">[Member name]</span></span></div>
+        <div class="ch-member"><div class="ch-initial">G</div><span class="ch-name"><span class="ph">[Member name]</span></span></div>
+        <div class="ch-member"><div class="ch-initial">H</div><span class="ch-name"><span class="ph">[Member name]</span></span></div>
+      </div>
+
+      <p class="ch-roster-note">
+        <strong>Editing this roster:</strong> each member is one <code>&lt;div class="ch-member"&gt;</code> block —
+        copy a line, change the initial letter and the name. Delete the highlighted placeholders as you fill real names in.
+        When the chapter elects officers later, this section can switch back to a leadership layout.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======== HOW TO JOIN ======== -->
+  <section class="ch-section">
+    <div class="container">
+      <span class="section-label">Get Started</span>
+      <h2>How to Join Mepham DECA</h2>
+      <p class="section-subtitle">Joining takes one meeting. Here is the path from curious to competing.</p>
+
+      <div class="ch-steps">
+        <div class="ch-step">
+          <div class="ch-step-num">1</div>
+          <h3>Come to a Meeting</h3>
+          <p>Show up to any chapter meeting — no commitment, no experience needed. Meet the officers and see what we do.</p>
+        </div>
+        <div class="ch-step">
+          <div class="ch-step-num">2</div>
+          <h3>Register &amp; Enroll</h3>
+          <p>Sign up as an official DECA member through the advisor and enroll in a business course at Mepham.</p>
+        </div>
+        <div class="ch-step">
+          <div class="ch-step-num">3</div>
+          <h3>Pick Your Event</h3>
+          <p>Choose a competitive event that fits you. Use our Event Picker below to find one in under a minute.</p>
+        </div>
+        <div class="ch-step">
+          <div class="ch-step-num">4</div>
+          <h3>Compete &amp; Grow</h3>
+          <p>Prep with the chapter, compete at Regionals and States, and aim for ICDC. Build skills that outlast high school.</p>
+        </div>
+      </div>
+
+      <!-- Event Picker tool callout -->
+      <div class="ch-tool">
+        <div class="ch-tool-text">
+          <h3>🎯 Not Sure Which Event to Pick?</h3>
+          <p>We built an Event Picker for the chapter — tap your category, browse all 60 DECA events, each rated on difficulty, competitiveness, and prep hours. Takes about 30 seconds.</p>
+        </div>
+        <a href="https://docs.google.com/spreadsheets/d/1McLXS7MFskjkDjWAd2ejr_mMwEgBeZVo_VvVInmHKXU/edit?usp=sharing"
+           target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open the Event Picker →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CHAPTER RESULTS ======== -->
+  <section class="ch-section alt">
+    <div class="container">
+      <span class="section-label">Track Record</span>
+      <h2>Chapter Results</h2>
+      <p class="section-subtitle">What Mepham DECA members have earned in competition. <span class="ph">[Edit, add, or remove these as results come in.]</span></p>
+
+      <div class="ch-results">
+        <div class="ch-result">
+          <span class="ch-result-year">2025–26</span>
+          <h4>Top 10 — DECA State Qualifiers</h4>
+          <p>Mepham competitors placed in the top 10 at the State Qualifying competition. <span class="ph">[Add competitor names / events]</span></p>
+        </div>
+        <div class="ch-result">
+          <span class="ch-result-year"><span class="ph">[Year]</span></span>
+          <h4><span class="ph">[Result / placement]</span></h4>
+          <p><span class="ph">[Short description — event, level, who competed]</span></p>
+        </div>
+        <div class="ch-result">
+          <span class="ch-result-year"><span class="ph">[Year]</span></span>
+          <h4><span class="ph">[Result / placement]</span></h4>
+          <p><span class="ph">[Short description]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CTA ======== -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Join Us?</h2>
+      <p>Come to a meeting, ask an officer, or reach out — Mepham DECA is open to every student who wants to grow.</p>
+      <div class="cta-buttons">
+        <a href="events.html" class="btn btn-primary">Explore Events →</a>
+        <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="diamond"><span>D</span></div>
+            DECA
+          </a>
+          <p>An informational resource site about DECA, the career and technical student organization preparing emerging leaders and entrepreneurs worldwide since 1946.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About DECA</a></li>
+            <li><a href="chapter.html">Our Chapter</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Official Links</h4>
+          <ul>
+            <li><a href="https://www.deca.org" target="_blank" rel="noopener noreferrer">DECA.org</a></li>
+            <li><a href="https://www.decadirect.org" target="_blank" rel="noopener noreferrer">DECA Direct</a></li>
+            <li><a href="https://www.deca.org/compete" target="_blank" rel="noopener noreferrer">Competitive Events</a></li>
+            <li><a href="https://www.deca.org/conferences/icdc" target="_blank" rel="noopener noreferrer">ICDC</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/decainc/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.facebook.com/decainc" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://twitter.com/DECAInc" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
+            <li><a href="https://www.linkedin.com/company/deca-inc-/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+          <h4 style="margin-top: 20px;">Newsletter</h4>
+          <p style="font-size:0.85rem;">Get DECA tips and updates.</p>
+          <form class="newsletter-form"><input type="email" placeholder="Your email" aria-label="Email for newsletter" /><button type="submit">Join</button></form>
+          <div class="newsletter-msg"></div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-bottom:12px;"><button class="footer-top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</button></div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 DECA. Mepham High School DECA Chapter</p>
+        <div class="footer-bottom-links">
+          <a href="https://www.deca.org" target="_blank" rel="noopener noreferrer">Official DECA Website</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Keyboard Shortcuts Overlay -->
+  <div class="shortcuts-overlay" aria-hidden="true">
+    <div class="shortcuts-box">
+      <h3>⌨️ Keyboard Shortcuts</h3>
+      <div class="shortcut-row"><span class="shortcut-label">Go to Home</span><span class="shortcut-key">H</span></div>
+      <div class="shortcut-row"><span class="shortcut-label">Go to About</span><span class="shortcut-key">A</span></div>
+      <div class="shortcut-row"><span class="shortcut-label">Go to Resources</span><span class="shortcut-key">R</span></div>
+      <div class="shortcut-row"><span class="shortcut-label">Go to Events</span><span class="shortcut-key">E</span></div>
+      <div class="shortcut-row"><span class="shortcut-label">Go to Contact</span><span class="shortcut-key">C</span></div>
+      <div class="shortcut-row"><span class="shortcut-label">Toggle Dark Mode</span><span class="shortcut-key">D</span></div>
+      <div class="shortcut-row"><span class="shortcut-label">Scroll to Top</span><span class="shortcut-key">T</span></div>
+      <div class="shortcut-row"><span class="shortcut-label">Show Shortcuts</span><span class="shortcut-key">?</span></div>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+
+  <div class="lightbox-overlay" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <img src="" alt="Enlarged image" />
+  </div>
+
+  <div class="speed-dial">
+    <div class="speed-dial-menu">
+      <a href="https://www.deca.org" target="_blank" rel="noopener noreferrer" class="speed-dial-item">🌐 DECA.org</a>
+      <a href="events.html" class="speed-dial-item">🏆 Events</a>
+      <a href="resources.html" class="speed-dial-item">📘 Resources</a>
+      <a href="contact.html" class="speed-dial-item">✉️ Contact</a>
+    </div>
+    <button class="speed-dial-toggle" aria-label="Quick links">⚡</button>
+  </div>
+
+  <div class="pref-banner" role="banner">
+    <p>🍪 This site uses localStorage to save your dark mode preference for a better experience.</p>
+    <button class="pref-banner-btn btn-accept">Accept</button>
+    <button class="pref-banner-btn btn-dismiss">Dismiss</button>
+  </div>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+  <script src="main.js"></script>
+</body>
+</html>
